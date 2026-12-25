@@ -1,0 +1,94 @@
+{
+ "version": "WebMark V1",
+ "date": "2026-12-25T22:06:40.055Z",
+ "specs": {
+  "os": "Android 17",
+  "device": "Pixel 10",
+  "amount": "12",
+  "cpu": "Google Tensor G5 (8-core)",
+  "ram": "LPDDR5X",
+  "gpu": "Imagination DXT-48-1536",
+  "power": "Battery"
+ },
+ "system": {
+  "os": "Android 17",
+  "browser": "Chrome 159",
+  "model": "Pixel 10"
+ },
+ "threads": 8,
+ "overall": 403.5874232311705,
+ "categories": {
+  "CPU": 644.8190632806879,
+  "GPU": 403.80331057106173,
+  "RAM": 153.45599170431453,
+  "Extra": 453.27029569405204
+ },
+ "rank": 4,
+ "results": [
+  {
+   "name": "Integer (1 thread)",
+   "value": 431.7121918720853,
+   "unit": "M/s",
+   "score": 956.129722659743
+  },
+  {
+   "name": "Math (1 thread)",
+   "value": 22.670528313147866,
+   "unit": "M/s",
+   "score": 408.282948905716
+  },
+  {
+   "name": "Hashing (1 thread)",
+   "value": 423.5537190086851,
+   "unit": "M/s",
+   "score": 702.5531966501571
+  },
+  {
+   "name": "Multi-core",
+   "value": 2231.088333421594,
+   "unit": "M/s",
+   "score": 630.3680563395837
+  },
+  {
+   "name": "Memory latency",
+   "value": 290.2500000008597,
+   "unit": "ns",
+   "score": 41.97754557704462
+  },
+  {
+   "name": "Memory copy",
+   "value": 14.456887644583237,
+   "unit": "GB/s",
+   "score": 560.9842373164444
+  },
+  {
+   "name": "Cubes",
+   "value": 0.21898941861873447,
+   "unit": "G tri/s",
+   "score": 313.08611617210397
+  },
+  {
+   "name": "Ray tracer",
+   "value": 2.2646300257898817,
+   "unit": "G rays/s",
+   "score": 520.8059546738783
+  },
+  {
+   "name": "AI math (WebNN)",
+   "unit": "GFLOPS",
+   "error": "WebNN off"
+  },
+  {
+   "name": "Video encode",
+   "value": 132.4912776577286,
+   "unit": "fps",
+   "score": 596.3577771544644
+  },
+  {
+   "name": "Disk write",
+   "value": 74.81879822318388,
+   "unit": "MB/s",
+   "score": 344.5145998412262
+  }
+ ]
+}
