@@ -32,6 +32,7 @@ table { border-collapse: collapse; } td, th { border: 2px solid #000; padding: 0
 <main id="running" hidden><p>Testing. Keep this tab visible and the screen on.</p><div id="list"></div><progress id="prog" value="0"></progress></main>
 <div id="views" hidden><canvas id="cubes" width="500" height="500"></canvas><canvas id="rays" width="500" height="500"></canvas></div>
 <main id="results" hidden></main>
+<main id="saved" hidden></main>
 <script type="module">
 const WASM = Uint8Array.from(atob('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'), (c) => c.charCodeAt(0));
 // ---------- CPU: each worker runs one C++ function for 3 seconds ----------
@@ -292,11 +293,12 @@ function home() {
     + `<label>Device<input id="device" placeholder="e.g. Latitude 7320" value="${esc(specs.device || '')}"></label>
     <label>Memory<input id="amount" placeholder="e.g. 16 GB" value="${esc(specs.amount || '')}"></label>
     <label>Power<input id="power" placeholder="Power mode, plugged in?" value="${esc(specs.power || '')}"></label>
-    <p>Detected: ${system.os}, ${system.browser}, ${threads} threads</p><button id="go">Start benchmark</button>
+    <p>Detected: ${system.os}, ${system.browser}, ${threads} threads</p><button id="go">Start benchmark</button><button id="history">Saved results</button>
     <p>Takes a few minutes and writes about 260 MB of temporary data.</p>`;
   for (const el of document.querySelectorAll('#setup input')) el.oninput = () => specs[el.id] = el.value;
   for (const el of document.querySelectorAll('[data-pick]')) el.onclick = () => pick(el.dataset.pick, []);
   $('#go').onclick = start;
+  $('#history').onclick = () => openSaved(listScreen);
 }
 
 function choose(id, value) { specs[id] = value; home(); }
@@ -479,6 +481,69 @@ function geomean(pairs) { // [score, weight]
   return w ? Math.exp(pairs.reduce((a, p) => a + p[1] * Math.log(Math.max(p[0], 1)), 0) / w) : null;
 }
 
+// ---------- Ranges from saved results ----------
+const MIN_DEVICES = 3;
+const defaults = new Map(tests.map((t) => [t.name, t.refs]));
+let calibration = {}; // test name -> { refs, devices }
+try { calibration = JSON.parse(localStorage.getItem('webmark-ranges')) || {}; } catch {}
+let savedReports = [];
+
+function applyRanges() {
+  for (const t of tests) t.refs = calibration[t.name]?.refs || defaults.get(t.name);
+}
+// Each device counts once per test, with its best run: low = weakest device, mid = median, high = strongest
+function calibrate(reports) {
+  const next = {};
+  for (const t of tests.filter((x) => !x.unscored)) {
+    const best = new Map();
+    for (const r of reports) {
+      if (r.hidden || r.notes?.some((n) => n.includes('tab was hidden'))) continue;
+      const v = r.results?.find((x) => x.name === t.name)?.value;
+      if (!(v > 0 && isFinite(v))) continue;
+      const x = r.specs || {}, key = (x.device || `${x.cpu}|${x.gpu}|${r.system?.browser}`).toLowerCase().replace(/[^a-z0-9]/g, '');
+      if (!best.has(key) || (t.lower ? v < best.get(key) : v > best.get(key))) best.set(key, v);
+    }
+    const sorted = [...best.values()].sort((a, b) => a - b);
+    const min = sorted[0], max = sorted.at(-1), n = sorted.length;
+    if (n < MIN_DEVICES || max / min < 1.2) continue;
+    let mid = (sorted[Math.floor((n - 1) / 2)] + sorted[Math.ceil((n - 1) / 2)]) / 2;
+    if (mid <= min * 1.05 || mid >= max / 1.05) mid = Math.sqrt(min * max);
+    next[t.name] = { refs: t.lower ? [max, mid, min] : [min, mid, max], devices: n };
+  }
+  calibration = next;
+  applyRanges();
+  try { localStorage.setItem('webmark-ranges', JSON.stringify(calibration)); } catch {}
+}
+// File contents come from download_url, which does not use up the API's hourly limit
+async function loadRanges() {
+  let files = [];
+  try { files = await api('results'); } catch (err) { if (err.status !== 404) return; }
+  const reports = await Promise.all(files.filter((f) => f.name.endsWith('.json') && f.download_url)
+    .map((f) => fetch(f.download_url).then((res) => res.ok ? res.json() : null).catch(() => null)));
+  if (files.length && !reports.some(Boolean)) return; // offline: keep the last ranges
+  savedReports = reports.filter(Boolean);
+  calibrate(savedReports);
+}
+function summarise(results) {
+  const categories = {};
+  for (const c in cats) categories[c] = geomean(results.filter((x) => tests.find((t) => t.name === x.name)?.cat === c && x.score != null).map((x) => [x.score, 1]));
+  const overall = geomean(Object.keys(cats).filter((c) => categories[c] != null).map((c) => [categories[c], cats[c]]));
+  return { categories, overall, rank: Math.min(10, Math.floor((overall ?? 0) / 100)) };
+}
+// Saved runs are re-scored with today's ranges so that they compare fairly
+function rescore(report) {
+  const results = report.results.map((x) => {
+    const t = tests.find((y) => y.name === x.name);
+    return t && !t.unscored && x.value > 0 ? { ...x, score: score(t, x.value) } : { ...x, score: undefined };
+  });
+  return { ...report, results, ...summarise(results) };
+}
+function rangeNote() {
+  const n = Object.keys(calibration).length, total = tests.filter((t) => !t.unscored).length;
+  return n ? `Ranges for ${n} of ${total} tests come from your saved results; the rest are placeholders.`
+    : `Ranges are placeholders until ${MIN_DEVICES} different devices are saved.`;
+}
+
 // ---------- Run ----------
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 const bar = (s) => `<div class="bar">${s == null ? '' : `<i style="left:${s / 10}%"></i>`}</div>`;
@@ -489,6 +554,7 @@ async function start() {
   try { localStorage.setItem('webmark-specs2', JSON.stringify(specs)); } catch {}
   $('#setup').hidden = true;
   $('#running').hidden = $('#views').hidden = false;
+  await rangesReady;
   const lock = await navigator.wakeLock?.request('screen').catch(() => null);
   let hiddenDuringRun = document.hidden;
   document.addEventListener('visibilitychange', () => hiddenDuringRun ||= document.hidden);
@@ -505,7 +571,134 @@ async function start() {
   lock?.release();
   show(specs, hiddenDuringRun);
 }
+// ---------- Saved results in the GitHub repo ----------
+const fmt = (v, unit) => `${v < 10 ? v.toPrecision(2) : v.toFixed(0)} ${unit}`;
+const rankInfo = (rank) => [
+  ['low', 'stone', '#8a8a8a', 'Fine for light browsing and documents.'],
+  ['mid-low', 'copper', '#c26a3a', 'Handles everyday work and video.'],
+  ['mid', 'silver', '#b8c0c8', 'Comfortable with multitasking and light games or editing.'],
+  ['mid-high', 'gold', '#b28400', 'Ready for demanding games, rendering and streaming.'],
+  ['high', 'diamond', '#4fd6e8', 'Top-tier hardware for heavy workloads.'],
+][rank < 2 ? 0 : rank < 4 ? 1 : rank < 6 ? 2 : rank < 8 ? 3 : 4];
+
+function specLines(r) {
+  const x = r.specs || {};
+  return [...fields.map(([id, n]) => `${n}: ${x[id] || 'not chosen'}`),
+    `Device: ${x.device || 'not given'}    Memory: ${x.amount || 'not given'}`,
+    `Power: ${x.power || 'not given'}`,
+    `${r.system?.browser}, ${r.threads} threads, ${new Date(r.date).toLocaleDateString()}`];
+}
+function pictureFrom(r) {
+  const [tier, , color] = rankInfo(r.rank);
+  return reportImage({ results: r.results, overall: r.overall, tier, rank: r.rank, color, cats: r.categories,
+    notes: r.notes || [], specLines: specLines(r) });
+}
+function download(blob, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+}
+
+// On GitHub Pages the repo can be worked out from the address
+function guessRepo() {
+  if (!location.hostname.endsWith('.github.io')) return '';
+  const owner = location.hostname.split('.')[0], first = location.pathname.split('/')[1];
+  return `${owner}/${first && !first.endsWith('.html') ? first : location.hostname}`;
+}
+let github = {};
+try { github = JSON.parse(localStorage.getItem('webmark-github')) || {}; } catch {}
+github.repo ||= guessRepo();
+
+async function api(path, options = {}, accept = 'application/vnd.github+json') {
+  if (!github.repo) throw new Error('set the repo in GitHub settings');
+  const headers = { Accept: accept };
+  if (github.token) headers.Authorization = `Bearer ${github.token}`;
+  const res = await fetch(`https://api.github.com/repos/${github.repo}/contents/${path}`, { ...options, headers, cache: 'no-store' });
+  if (!res.ok) throw Object.assign(new Error({ 401: 'GitHub rejected the token', 403: 'GitHub refused (token permission or rate limit)',
+    404: 'repo not found or no access' }[res.status] || `GitHub error ${res.status}`), { status: res.status });
+  return res.json();
+}
+async function upload(report) {
+  const device = (report.specs.device || 'device').replace(/[\W_]+/g, '-').slice(0, 40);
+  const name = `${report.date.replace(/[:.]/g, '-')}_${device}.json`;
+  const bytes = new TextEncoder().encode(JSON.stringify(report, null, 1));
+  await api(`results/${name}`, { method: 'PUT',
+    body: JSON.stringify({ message: `WebMark result: ${device}`, content: btoa(String.fromCharCode(...bytes)) }) });
+}
+
+let cameFrom = 'setup';
+function openSaved(screen) {
+  if ($('#saved').hidden) cameFrom = $('#results').hidden ? 'setup' : 'results';
+  $('#setup').hidden = $('#results').hidden = $('#views').hidden = true;
+  $('#saved').hidden = false;
+  screen();
+}
+function closeSaved() {
+  $('#saved').hidden = true;
+  $(`#${cameFrom}`).hidden = false;
+  if (cameFrom === 'results') $('#views').hidden = false;
+}
+
+function settingsScreen() {
+  $('#saved').innerHTML = `<h2>GitHub settings</h2>
+    <label>Repo<input id="repo" placeholder="name/repo" value="${esc(github.repo || '')}"></label>
+    <label>Token<input id="token" type="password" autocomplete="off" placeholder="${github.token ? 'saved on this device' : 'paste token'}"></label>
+    <p>Use a fine-grained token limited to this one repo, with Contents set to Read and write. It is kept only in this browser. Never put it in the repo.</p>
+    <button id="keep">Save settings</button><button id="forget">Forget token</button><button id="close">Back</button>`;
+  const store = () => { try { localStorage.setItem('webmark-github', JSON.stringify(github)); } catch {} };
+  $('#keep').onclick = () => {
+    github.repo = $('#repo').value.trim();
+    github.token = $('#token').value.trim() || github.token;
+    store(); rangesReady = loadRanges(); closeSaved();
+  };
+  $('#forget').onclick = () => { delete github.token; store(); settingsScreen(); };
+  $('#close').onclick = closeSaved;
+}
+
+async function listScreen() {
+  $('#saved').innerHTML = `<h2>Saved results</h2><p id="status">Loading...</p><div id="files"></div>
+    <button id="settings">GitHub settings</button><button id="close">Back</button>`;
+  $('#settings').onclick = () => openSaved(settingsScreen);
+  $('#close').onclick = closeSaved;
+  const status = $('#status'), box = $('#files');
+  try {
+    let files = [];
+    try { files = await api('results'); } catch (err) { if (err.status !== 404 || !github.repo) throw err; }
+    files = files.filter((f) => f.name.endsWith('.json')).sort((a, b) => b.name.localeCompare(a.name));
+    status.textContent = files.length ? `${files.length} saved, newest first` : 'Nothing found. Save a result first, or check the repo name.';
+    for (const f of files) {
+      const [stamp, device = ''] = f.name.slice(0, -5).split('_');
+      const button = document.createElement('button');
+      button.textContent = `${device.replace(/-/g, ' ')} - ${stamp.slice(0, 10)} ${stamp.slice(11, 16).replace('-', ':')} UTC`;
+      button.onclick = () => resultScreen(f.name);
+      box.append(button);
+    }
+  } catch (err) { status.textContent = `Could not load: ${err.message}`; }
+}
+
+async function resultScreen(name) {
+  $('#saved').innerHTML = `<p id="status">Loading...</p><button id="close">Back to list</button>`;
+  $('#close').onclick = listScreen;
+  try {
+    const saved = await api(`results/${encodeURIComponent(name)}`, {}, 'application/vnd.github.raw+json');
+    await rangesReady;
+    const report = rescore(saved);
+    await document.fonts.load('20px TEGold').catch(() => {});
+    const png = pictureFrom(report), base = name.slice(0, -5);
+    $('#saved').innerHTML = `<img alt="Results card" style="width:100%;border:1px solid #000">
+      <button id="card">Save PNG</button><button id="file">Save results file</button><button id="close">Back to list</button>
+      <p>${rangeNote()}</p><h2>Specs</h2>${specLines(report).map((l) => `<div>${esc(l)}</div>`).join('')}`;
+    $('#saved img').src = png.toDataURL('image/png');
+    $('#card').onclick = () => png.toBlob((blob) => download(blob, `webmark-${base}.png`), 'image/png');
+    $('#file').onclick = () => download(new Blob([JSON.stringify(report, null, 1)], { type: 'application/json' }), `webmark-${base}.json`);
+    $('#close').onclick = listScreen;
+  } catch (err) { $('#status').textContent = `Could not open: ${err.message}`; }
+}
+
 home();
+applyRanges();
+let rangesReady = loadRanges().catch(() => {});
 
 // ---------- Badge and PNG report ----------
 const RED = '#e52d2d', GREY = '#b2b2b2', GREEN = '#52e52d';
@@ -528,7 +721,7 @@ function drawBadge(ctx, x, y, width, rank, color) {
 }
 
 function reportImage(r) {
-  const W = 720, rowH = 22, top = 100;
+  const W = 720, rowH = 22, top = 100, tests = r.results;
   const notesY = top + tests.length * rowH + 4;
   const boxY = notesY + r.notes.length * 19 + 8, boxH = 162;
   const specY = boxY + boxH + 14;
@@ -552,7 +745,7 @@ function reportImage(r) {
     text(ok ? '√' : 'x', 14, y, 19, ok ? GREEN : RED);
     text(t.name, 36, y, 19);
     const color = !ok ? RED : t.unscored ? '#000' : t.score >= 650 ? '#459d2f' : t.score >= 350 ? GREY : RED;
-    text(t.text ?? '', W - 160, y, 19, color, 'left', 150);
+    text(t.value == null ? 'N/A: ' + (t.error || '') : fmt(t.value, t.unit), W - 160, y, 19, color, 'left', 150);
   });
   r.notes.forEach((n, i) => text(n, 10, notesY + 8 + i * 19, 17, '#b25e11', 'left', W - 20));
 
@@ -592,20 +785,13 @@ function reportImage(r) {
 }
 
 function show(specs, wasHidden) {
-  const catScore = {};
-  for (const c in cats) catScore[c] = geomean(tests.filter((t) => t.cat === c && t.score != null).map((t) => [t.score, 1]));
-  const overall = geomean(Object.keys(cats).filter((c) => catScore[c] != null).map((c) => [catScore[c], cats[c]]));
-  const rank = Math.min(10, Math.floor((overall ?? 0) / 100));
-  const [tier, metal, color, blurb] = [
-    ['low', 'stone', '#8a8a8a', 'Fine for light browsing and documents.'],
-    ['mid-low', 'copper', '#c26a3a', 'Handles everyday work and video.'],
-    ['mid', 'silver', '#b8c0c8', 'Comfortable with multitasking and light games or editing.'],
-    ['mid-high', 'gold', '#b28400', 'Ready for demanding games, rendering and streaming.'],
-    ['high', 'diamond', '#4fd6e8', 'Top-tier hardware for heavy workloads.'],
-  ][rank < 2 ? 0 : rank < 4 ? 1 : rank < 6 ? 2 : rank < 8 ? 3 : 4];
+  const { categories: catScore, overall, rank } = summarise(tests);
+  const [tier, metal, color, blurb] = rankInfo(rank);
   const complete = tests.every((t) => t.score != null || t.unscored);
-  const report = { version: 'WebMark V1', date: new Date().toISOString(), specs, system, threads, overall, categories: catScore, rank,
-    results: tests.map(({ name, value, unit, score, error }) => ({ name, value, unit, score, error })) };
+  const notes = [nnNote, videoNote, complete ? '' : 'Partial run: missing tests are left out of the scores.',
+    wasHidden ? 'The tab was hidden during the run, so results may be low.' : ''].filter(Boolean);
+  const report = { version: 'WebMark V1', date: new Date().toISOString(), specs: { ...specs }, system, threads, overall, categories: catScore, rank, notes, hidden: wasHidden,
+    results: tests.map(({ name, value, unit, score, error, unscored }) => ({ name, value, unit, score, error, unscored })) };
   $('#running').hidden = true;
   $('#results').hidden = false;
   $('#results').innerHTML = `
@@ -623,20 +809,14 @@ function show(specs, wasHidden) {
     ${fields.map(([id, n]) => `<div>${n}: ${esc(specs[id] || 'not chosen')}</div>`).join('')}
     <div>${esc(specs.device || '')} ${esc(specs.amount || '')} ${esc(specs.power || '')}<br> ${system.browser}, ${threads} threads</div>
     <h2>About this test</h2>
-    <p>${blurb} Scores are rough: the reference ranges are placeholders until real devices are measured.</p>
+    <p>${blurb} Scores are rough. ${rangeNote()}</p>
     <table><tr><th>Category</th><th>Weight</th></tr>${Object.entries(cats).map(([c, w]) => `<tr><td>${c}</td><td>${Math.round(w / Object.values(cats).reduce((a, b) => a + b) * 100)}%</td></tr>`).join('')}</table>
-    <button id="png">Save PNG</button><button id="save">Save results file</button><button id="copy">Copy results</button><button id="again">Run again</button>
+    <button id="png">Save PNG</button><button id="upload">Save to GitHub</button><button id="history2">Saved results</button><button id="save">Save results file</button><button id="copy">Copy results</button><button id="again">Run again</button>
     <p>If Save PNG does nothing on a phone, press and hold the picture instead.</p><img id="shot" alt="Results picture" style="width:100%;border:1px solid #000">`;
   const json = JSON.stringify(report, null, 1);
   drawBadge($('#badge').getContext('2d'), 10, 10, 290, rank, color);
   const fileName = `webmark-${(specs.device || 'device').replace(/\W+/g, '-')}`;
-  const png = reportImage({ overall, tier, rank, color, cats: catScore,
-    notes: [nnNote, videoNote, complete ? '' : 'Partial run: missing tests are left out of the scores.',
-      wasHidden ? 'The tab was hidden during the run, so results may be low.' : ''].filter(Boolean),
-    specLines: [...fields.map(([id, n]) => `${n}: ${specs[id] || 'not chosen'}`),
-      `Device: ${specs.device || 'not given'}    Memory: ${specs.amount || 'not given'}`,
-      `Power: ${specs.power || 'not given'}`,
-      `${system.browser}, ${threads} threads, ${new Date().toLocaleDateString()}`] });
+  const png = pictureFrom(report);
   $('#shot').src = png.toDataURL('image/png');
   $('#png').onclick = () => png.toBlob((blob) => {
     const a = document.createElement('a');
@@ -652,5 +832,19 @@ function show(specs, wasHidden) {
   };
   $('#copy').onclick = (e) => navigator.clipboard.writeText(json).then(() => e.target.textContent = 'Copied', () => e.target.textContent = 'Copy failed, use Save');
   $('#again').onclick = () => location.reload();
+  $('#history2').onclick = () => openSaved(listScreen);
+  $('#upload').onclick = async (e) => {
+    const button = e.target;
+    if (!github.token) return openSaved(settingsScreen);
+    button.disabled = true; button.textContent = 'Saving...';
+    try {
+      await upload(report);
+      savedReports.push(report);
+      calibrate(savedReports);
+      button.textContent = 'Saved to GitHub';
+    } catch (err) {
+      button.disabled = false; button.textContent = `Not saved: ${err.message}. Tap to retry`;
+    }
+  };
 }
 </script></body></html>
